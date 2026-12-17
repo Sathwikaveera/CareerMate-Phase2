@@ -1,0 +1,23 @@
+CAREERMATE PHASE 2 - SUPPORTING FILE UPDATE
+
+Copy these files into your existing Phase2 folder, overwriting the same filenames:
+- app.py
+- dialogue_manager.py
+- explanation.py
+- inference_demo.py (new)
+- test_inference.py
+
+Do NOT replace inference_engine.py or knowledge_base.py with this package. Those contain your team's required inference-method and domain-rule work.
+
+From the Phase2 terminal run:
+  python test_inference.py
+
+Then start the API using your existing command:
+  uvicorn app:app --reload
+
+Open:
+  http://127.0.0.1:8000/
+  http://127.0.0.1:8000/docs
+  http://127.0.0.1:8000/inference-demo
+
+The ten tests are built against the facts and rules currently in knowledge_base.py. They are not a substitute for the full career-domain rule base. The current uploaded knowledge base contains only three facts and one rule.

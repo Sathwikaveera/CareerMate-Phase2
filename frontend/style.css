@@ -1,0 +1,386 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f7fc;
+    color: #17233c;
+    line-height: 1.6;
+}
+
+.navbar {
+    height: 75px;
+    padding: 0 8%;
+    background: #101d38;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: white;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #55c6e8;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 32px;
+}
+
+.navbar nav a {
+    color: #e5edf9;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.navbar nav a:hover {
+    color: #55c6e8;
+}
+
+.hero {
+    min-height: 440px;
+    padding: 85px 10%;
+    background: linear-gradient(120deg, #101d38, #234b78);
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.tagline {
+    color: #55c6e8;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #55c6e8;
+}
+
+.hero-description {
+    color: #d4dfed;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.hero-button,
+.match-button,
+#sendChatButton {
+    display: inline-block;
+    border: none;
+    border-radius: 8px;
+    background: #16a6ca;
+    color: white;
+    padding: 13px 25px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.hero-button:hover,
+.match-button:hover,
+#sendChatButton:hover {
+    background: #087caa;
+    transform: translateY(-2px);
+}
+
+.container {
+    width: 84%;
+    max-width: 1100px;
+    margin: 65px auto;
+}
+
+.matcher-card {
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(20, 45, 80, 0.08);
+    margin-bottom: 35px;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h2,
+.results-heading h2 {
+    font-size: 27px;
+    color: #142b4e;
+    margin-bottom: 7px;
+}
+
+.section-heading p,
+.results-heading p {
+    color: #68768b;
+}
+
+.section-heading small {
+    display: inline-block;
+    margin-top: 10px;
+    color: #087caa;
+    font-weight: 600;
+}
+
+#matchForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-group label {
+    font-weight: 700;
+}
+
+input[type="file"],
+textarea,
+#chatInput {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5deeb;
+    border-radius: 8px;
+    background: #f9fbff;
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.form-group small {
+    color: #7a8799;
+}
+
+.match-button {
+    grid-column: 1 / -1;
+    width: fit-content;
+}
+
+.status-message {
+    margin-top: 15px;
+    color: #087caa;
+    font-weight: 600;
+}
+
+.results-section {
+    margin-top: 35px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.results-heading {
+    margin-bottom: 25px;
+}
+
+.score-card,
+.skill-card,
+.suggestions-card {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(20, 45, 80, 0.06);
+    margin-bottom: 22px;
+}
+
+.score-card {
+    text-align: center;
+}
+
+.score-circle {
+    width: 125px;
+    height: 125px;
+    margin: 0 auto 15px;
+    border: 9px solid #16a6ca;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    font-weight: 800;
+    color: #142b4e;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.skill-card h3,
+.suggestions-card h3 {
+    margin-bottom: 15px;
+    color: #142b4e;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.skill-tag {
+    padding: 7px 13px;
+    background: #e4f6ed;
+    color: #18794e;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.missing-card .skill-tag {
+    background: #fff0e9;
+    color: #bd542d;
+}
+
+.suggestions-card li {
+    margin: 10px 0 10px 22px;
+    color: #526078;
+}
+
+.reset-button {
+    padding: 10px 18px;
+    border: 1px solid #ccd7e6;
+    border-radius: 8px;
+    background: white;
+    color: #294466;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.reset-button:hover {
+    background: #edf4fc;
+}
+
+.chatbot-card {
+    max-width: 850px;
+    margin: auto;
+}
+
+.chat-messages {
+    min-height: 280px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 20px;
+    background: #f4f7fc;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.chat-message {
+    max-width: 85%;
+    padding: 13px 17px;
+    border-radius: 12px;
+    white-space: pre-wrap;
+}
+
+.bot-message {
+    background: white;
+    color: #263b59;
+    align-self: flex-start;
+    border: 1px solid #e1e8f2;
+}
+
+.user-message {
+    background: #164b7b;
+    color: white;
+    align-self: flex-end;
+}
+
+.chat-form {
+    display: flex;
+    gap: 12px;
+}
+
+#chatInput {
+    flex: 1;
+}
+
+#sendChatButton {
+    padding: 12px 25px;
+}
+
+.chat-actions {
+    margin-top: 15px;
+}
+
+footer {
+    background: #101d38;
+    color: #d5e2f1;
+    text-align: center;
+    padding: 25px;
+    margin-top: 70px;
+}
+
+@media(max-width: 700px) {
+    .navbar {
+        padding: 15px 5%;
+        height: auto;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .navbar nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 65px 7%;
+    }
+
+    .container {
+        width: 92%;
+        margin: 35px auto;
+    }
+
+    .matcher-card {
+        padding: 22px;
+    }
+
+    #matchForm,
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-form {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerMate | Career Assistant</title>
+
+    <link rel="stylesheet" href="/style.css?v=2">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Career<span>Mate</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#matcher">Resume Matcher</a>
+        <a href="#chatbot">Chatbot</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">YOUR OFFLINE CAREER ASSISTANT</p>
+        <h1>Find your perfect<br><span>career match.</span></h1>
+        <p class="hero-description">
+            Match your resume with job requirements and receive
+            career guidance through our rule-based chatbot.
+        </p>
+        <a href="#matcher" class="hero-button">Match My Resume</a>
+    </div>
+</section>
+
+<main class="container" id="matcher">
+    <section class="matcher-card">
+        <div class="section-heading">
+            <h2>Resume Job Matcher</h2>
+            <p>Compare your resume with your dream job.</p>
+        </div>
+
+        <form id="matchForm">
+            <div class="form-group">
+                <label for="resume">Upload Your Resume</label>
+                <input type="file" id="resume" name="resume"
+                       accept=".pdf" required>
+                <small>Upload a text-based PDF resume.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="jobDescription">Job Description</label>
+                <textarea id="jobDescription" name="job_description"
+                    rows="10" placeholder="Paste the job description here..."
+                    required></textarea>
+            </div>
+
+            <button type="submit" id="matchButton" class="match-button">
+                Match Resume
+            </button>
+        </form>
+
+        <div id="statusMessage" class="status-message"></div>
+    </section>
+
+    <section id="results" class="results-section hidden">
+        <h2>Your Matching Results</h2>
+        <div class="score-card">
+            <div class="score-circle"><span id="matchScore">0%</span></div>
+            <h3>Resume Match Score</h3>
+            <p id="scoreDescription"></p>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card matching-card">
+                <h3>Matching Skills</h3>
+                <div id="matchingSkills" class="skill-list"></div>
+            </div>
+            <div class="skill-card missing-card">
+                <h3>Missing Skills</h3>
+                <div id="missingSkills" class="skill-list"></div>
+            </div>
+        </div>
+
+        <div class="suggestions-card">
+            <h3>Resume Improvement Suggestions</h3>
+            <ul id="suggestions"></ul>
+        </div>
+
+        <button type="button" id="resetButton" class="reset-button">
+            Match Another Resume
+        </button>
+    </section>
+</main>
+
+<main class="container" id="chatbot">
+    <section class="matcher-card chatbot-card">
+        <div class="section-heading">
+            <h2>CareerMate Chat Assistant</h2>
+            <p>Ask questions about resumes, skills, jobs and interviews.</p>
+            <small>Offline rule-based chatbot | No AI API required</small>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+            <div class="chat-message bot-message">
+                Hello! Welcome to CareerMate. I can help with resumes,
+                skills, job matching and interview preparation.
+                What would you like to know?
+            </div>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+            <input type="text" id="chatInput"
+                   placeholder="Type your career question..." required>
+            <button type="submit" id="sendChatButton">Send</button>
+        </form>
+
+        <button type="button" id="clearChatButton" class="reset-button">
+            Clear Conversation
+        </button>
+        <p id="chatStatus" class="status-message"></p>
+    </section>
+</main>
+
+<footer>
+    <p>CareerMate | Resume–Job Match Chatbot</p>
+    <p>Phase 2 | Offline Rule-Based AI System</p>
+</footer>
+
+<script src="/script.js?v=2"></script>
+</body>
+</html>
